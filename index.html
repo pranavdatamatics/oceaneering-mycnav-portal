@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oceaneering MyCNAV | Maritime GNSS Lifecycle &amp; Billing Portal</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font Family -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-900 bg-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- Top Banner / CEH Global Shell -->
+  <header role="banner" class="bg-[#0F2942] text-white border-b border-slate-700/60 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Left: Oceaneering Branding & Tenant Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-cyan-500 flex items-center justify-center font-black tracking-wider text-white shadow-inner">
+            CN
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-tight text-white text-base sm:text-lg">OCEANEERING</span>
+              <span class="text-xs uppercase px-1.5 py-0.5 rounded font-mono bg-cyan-950 text-cyan-400 border border-cyan-800">MyCNAV CEH</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <span id="header-customer-label" class="font-medium">Ocean Fleet Marine Ltd</span>
+              <span class="text-slate-500">&bull;</span>
+              <span id="header-tenant-id" class="font-mono text-cyan-300">CUST-10492</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center / Right: Persona Switcher & System Telemetry -->
+        <div class="flex items-center gap-3">
+          <!-- Active Persona Switcher for Gherkin Scenarios Testing -->
+          <div class="hidden md:flex items-center bg-slate-800/80 rounded-md p-1 border border-slate-700 text-xs">
+            <span class="text-slate-400 px-2 font-medium">Simulate Role:</span>
+            <button id="btn-role-kam" type="button" class="px-2.5 py-1 rounded font-medium transition text-white bg-blue-600 shadow-sm">
+              Elena (KAM)
+            </button>
+            <button id="btn-role-customer" type="button" class="px-2.5 py-1 rounded font-medium text-slate-300 hover:text-white transition">
+              Capt. Vance (Admin)
+            </button>
+          </div>
+
+          <!-- PeopleSoft ERP Cache Health Indicator -->
+          <div id="erp-health-pill" class="hidden sm:flex items-center gap-2 text-xs px-2.5 py-1 rounded-full border bg-emerald-950/60 border-emerald-500/40 text-emerald-300 font-medium cursor-help" title="PeopleSoft Financial Standing: Active (Cached within 14-day tolerance)">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="erp-health-label">PeopleSoft: Good Standing</span>
+          </div>
+
+          <!-- Tenant Boundary Security Badge -->
+          <button id="btn-simulate-cross-tenant" type="button" class="text-xs px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 rounded flex items-center gap-1.5 transition" title="Test RBAC Multi-Tenant Boundary Security">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span class="hidden lg:inline">Test Cross-Tenant Isolation</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary App Navigation Tabs -->
+    <nav aria-label="Main Navigation" class="bg-[#0c2237] border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex space-x-1 sm:space-x-4 overflow-x-auto no-scrollbar py-1">
+          <button type="button" data-tab="screen-activation-dashboard" class="nav-tab active flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-md transition text-white bg-slate-800 border-b-2 border-cyan-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            Fleet Overview
+          </button>
+          <button type="button" data-tab="screen-activation-wizard" class="nav-tab flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition text-slate-300 hover:text-white hover:bg-slate-800/60">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Activation Studio
+          </button>
+          <button type="button" data-tab="screen-customer-account-admin" class="nav-tab flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition text-slate-300 hover:text-white hover:bg-slate-800/60">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            Account &amp; Pricing Admin
+          </button>
+          <button type="button" data-tab="screen-audit-compliance-log" class="nav-tab flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition text-slate-300 hover:text-white hover:bg-slate-800/60">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Audit &amp; ERP Sync
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Live Operational Toast / Alert Region -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full px-4 pointer-events-none" aria-live="polite"></div>
+
+  <!-- Main Content Container with Screen Panels -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+    <!-- ============================================================= -->
+    <!-- SCREEN 1: Fleet Overview & Subscriptions Dashboard            -->
+    <!-- ============================================================= -->
+    <section id="screen-activation-dashboard" class="screen-view space-y-6 block">
+      <!-- Page Header & Action Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h1 class="font-extrabold text-[#0F2942] tracking-tight">Fleet Receivers &amp; Subscriptions</h1>
+          <p class="text-slate-600 mt-1">Monitor GNSS satellite positioning, expiring licenses, and FOC trials across managed vessels.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-quick-new-activation" type="button" class="btn-primary px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#0F2942] hover:bg-[#1A3B5C] shadow-sm flex items-center gap-2 min-h-[44px]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Initiate Activation
+          </button>
+          <button id="btn-export-entitlements" type="button" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm flex items-center gap-2 min-h-[44px]">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export Entitlements
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Metric Cards Bento Bar (Interactive Filtering per Gherkin) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: Active Subscriptions -->
+        <div data-filter="all" class="kpi-card p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer hover:border-cyan-500">
+          <div class="flex items-center justify-between text-slate-500 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Subscriptions</span>
+            <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+          </div>
+          <div id="kpi-active-count" class="text-3xl font-black text-[#0F2942]">14</div>
+          <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+            <span class="text-emerald-600 font-semibold">100% operational</span> across fleet
+          </div>
+        </div>
+
+        <!-- KPI 2: Expiring in 7 Days (Directly triggers Gherkin filter) -->
+        <div id="kpi-expiring-card" data-filter="expiring" class="kpi-card p-5 rounded-xl bg-white border border-amber-300 shadow-sm hover:shadow-md transition cursor-pointer hover:border-amber-500 bg-amber-50/20 ring-1 ring-amber-200">
+          <div class="flex items-center justify-between text-amber-800 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider">Expiring in 7 Days</span>
+            <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs">
+              ! 7d
+            </div>
+          </div>
+          <div id="kpi-expiring-count" class="text-3xl font-black text-amber-700">4</div>
+          <div class="text-xs text-amber-700 font-medium mt-1 flex items-center gap-1">
+            <span>Action required to avoid signal drop</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: FOC Trials Active -->
+        <div data-filter="foc" class="kpi-card p-5 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer hover:border-purple-500">
+          <div class="flex items-center justify-between text-slate-500 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">FOC Trials Active (24h)</span>
+            <div class="w-8 h-8 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+          <div id="kpi-foc-count" class="text-3xl font-black text-purple-700">2</div>
+          <div class="text-xs text-purple-600 font-medium mt-1">
+            Hourly timer deactivates on expiry
+          </div>
+        </div>
+
+        <!-- KPI 4: PeopleSoft Staging & Offline Cache -->
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">ERP Billing Sync</span>
+            <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </div>
+          </div>
+          <div id="kpi-erp-sync-count" class="text-3xl font-black text-slate-800">1 Pending</div>
+          <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+            <span>GUID queued in staging table</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fleet Filters, Live Search & UX Data-Density Control Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <!-- Search input -->
+          <div class="relative flex-1 min-w-[240px]">
+            <svg class="w-4 h-4 absolute left-3 top-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="input-fleet-search" type="text" placeholder="Search by IMEI, IMO, or Vessel Name..." class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <button type="button" data-filter="all" class="filter-pill active px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white min-h-[36px]">All</button>
+            <button type="button" data-filter="active" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 min-h-[36px]">Active</button>
+            <button type="button" data-filter="expiring" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 min-h-[36px]">Expiring &le; 7 Days (4)</button>
+            <button type="button" data-filter="foc" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 hover:bg-purple-200 min-h-[36px]">FOC Trials</button>
+            <button type="button" data-filter="scheduled" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 hover:bg-blue-200 min-h-[36px]">Scheduled</button>
+          </div>
+        </div>
+
+        <!-- Best Practice UX Enhancement: Interactive Data-Density Toggle Controls -->
+        <div class="flex items-center gap-3 self-end md:self-center">
+          <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-medium">
+            <span class="text-slate-500 px-2 text-[11px] font-semibold uppercase tracking-wider hidden sm:inline">Density:</span>
+            <button id="density-compact" type="button" class="px-2.5 py-1 rounded transition text-slate-600 hover:text-slate-900" title="Compact spacing for large fleet inspection">Compact</button>
+            <button id="density-balanced" type="button" class="px-2.5 py-1 rounded bg-white shadow-sm font-bold text-cyan-800 transition" title="Standard operational view">Balanced</button>
+            <button id="density-comfortable" type="button" class="px-2.5 py-1 rounded transition text-slate-600 hover:text-slate-900" title="Relaxed spacing for bridge touchscreens">Comfortable</button>
+          </div>
+
+          <!-- Reset Filter Button -->
+          <button id="btn-reset-filters" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Entitlements Table (Dynamic density classes) -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="receivers-table" class="min-w-full divide-y divide-slate-200 text-left text-sm density-balanced">
+            <thead class="bg-slate-50 text-slate-700 font-semibold">
+              <tr>
+                <th scope="col" class="th-cell px-4 py-3.5">Vessel &amp; IMO</th>
+                <th scope="col" class="th-cell px-4 py-3.5">Receiver Hardware (IMEI)</th>
+                <th scope="col" class="th-cell px-4 py-3.5">Provider</th>
+                <th scope="col" class="th-cell px-4 py-3.5">Service Span (UTC)</th>
+                <th scope="col" class="th-cell px-4 py-3.5">Status &amp; Entitlement</th>
+                <th scope="col" class="th-cell px-4 py-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="receivers-table-body" class="divide-y divide-slate-200 bg-white font-normal text-slate-800">
+              <!-- Rows injected dynamically via app.js -->
+            </tbody>
+          </table>
+        </div>
+        <!-- Empty State Fallback -->
+        <div id="fleet-empty-state" class="hidden p-8 text-center">
+          <svg class="mx-auto h-12 w-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <h4 class="mt-2 text-slate-900 font-semibold">No matching fleet receivers found</h4>
+          <p class="mt-1 text-slate-500">Adjust your filter parameters or search terms to inspect vessel subscriptions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- SCREEN 2: Receiver Activation Studio (Balanced Stepper Flow)   -->
+    <!-- ============================================================= -->
+    <section id="screen-activation-wizard" class="screen-view space-y-6 hidden">
+      <div class="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-extrabold text-[#0F2942] tracking-tight">Receiver Activation Studio</h1>
+          <p class="text-slate-600 mt-1">Provision new GNSS positioning entitlements, run blacklist verification, and initiate immediate or scheduled satellite access.</p>
+        </div>
+        <button type="button" id="btn-wizard-back-fleet" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 self-start md:self-auto">
+          &larr; Back to Fleet
+        </button>
+      </div>
+
+      <!-- Activation Wizard Dual Mode Tab (Single vs Bulk) -->
+      <div class="flex items-center gap-2 border-b border-slate-200 pb-1">
+        <button id="btn-mode-single" type="button" class="px-4 py-2 font-semibold text-sm rounded-t-md text-cyan-600 border-b-2 border-cyan-500 bg-white">
+          Interactive Stepper Activation (Single)
+        </button>
+        <button id="btn-mode-bulk" type="button" class="px-4 py-2 font-medium text-sm rounded-t-md text-slate-500 hover:text-slate-700 bg-transparent">
+          Bulk CSV Batch Upload
+        </button>
+      </div>
+
+      <!-- BALANCED STEPPER WIZARD (Incorporating User Answer & UX Best Practice) -->
+      <div id="wizard-single-mode" class="space-y-6">
+        <!-- Stepper Indicator Header -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between max-w-2xl mx-auto">
+            <!-- Step 1 -->
+            <div class="step-item flex items-center gap-2" data-step="1">
+              <div class="step-circle w-8 h-8 rounded-full bg-cyan-600 text-white font-bold flex items-center justify-center text-sm shadow">
+                1
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Hardware &amp; Pairing</div>
+                <div class="text-[11px] text-slate-500">IMEI &amp; Vessel IMO</div>
+              </div>
+            </div>
+            <div class="h-0.5 flex-1 mx-4 bg-slate-200 step-line" id="line-step-1"></div>
+            
+            <!-- Step 2 -->
+            <div class="step-item flex items-center gap-2 opacity-50" data-step="2">
+              <div class="step-circle w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-sm">
+                2
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Provider &amp; Schedule</div>
+                <div class="text-[11px] text-slate-500">Constellation &amp; Dates</div>
+              </div>
+            </div>
+            <div class="h-0.5 flex-1 mx-4 bg-slate-200 step-line" id="line-step-2"></div>
+
+            <!-- Step 3 -->
+            <div class="step-item flex items-center gap-2 opacity-50" data-step="3">
+              <div class="step-circle w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-sm">
+                3
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Review &amp; Provision</div>
+                <div class="text-[11px] text-slate-500">Pre-Flight &amp; Dispatch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stepper Container Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Active Step Panel -->
+          <div class="lg:col-span-8 space-y-6 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            
+            <!-- Validation Status Banner (Defensive Feedback) -->
+            <div id="wizard-validation-banner" class="hidden rounded-lg p-4 border flex items-start gap-3" role="alert" aria-live="polite">
+              <svg id="banner-icon" class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"></svg>
+              <div class="text-sm flex-1">
+                <div id="banner-title" class="font-bold"></div>
+                <div id="banner-desc" class="text-slate-600 mt-0.5"></div>
+              </div>
+            </div>
+
+            <!-- STEP 1 CONTENT: Identity & Pairing -->
+            <div id="step-content-1" class="wizard-step-page space-y-5">
+              <div class="border-b pb-2 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900">Step 1: Hardware &amp; Vessel Assignment</h3>
+                <span class="text-xs font-mono text-cyan-600 font-semibold">Maritime Registry</span>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-imei" class="block text-xs font-bold uppercase text-slate-700 mb-1">Receiver IMEI / Serial *</label>
+                  <div class="relative">
+                    <input id="input-imei" type="text" value="300234063904810" placeholder="e.g., 300234063904810" class="w-full px-3 py-2.5 font-mono text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 min-h-[44px]" required />
+                    <span id="imei-status-spinner" class="hidden absolute right-3 top-3 text-cyan-500">
+                      <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+                    </span>
+                  </div>
+                  <p id="imei-helper" class="text-xs text-slate-500 mt-1">
+                    Test Blacklist: <button type="button" id="btn-quick-blacklist" class="font-mono font-medium text-red-600 hover:underline">300888888888888</button>
+                  </p>
+                </div>
+
+                <div>
+                  <label for="select-vessel" class="block text-xs font-bold uppercase text-slate-700 mb-1">Vessel IMO &amp; Name *</label>
+                  <select id="select-vessel" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 min-h-[44px] bg-white">
+                    <option value="9384728">IMO 9384728 &mdash; Ocean Challenger</option>
+                    <option value="9384729">IMO 9384729 &mdash; Pacific Explorer</option>
+                    <option value="9384730">IMO 9384730 &mdash; Deepwater Pioneer</option>
+                    <option value="9384731">IMO 9384731 &mdash; Arctic Supporter</option>
+                    <option value="9384732">IMO 9384732 &mdash; North Sea Guardian</option>
+                  </select>
+                  <p class="text-xs text-slate-500 mt-1">Pairs receiver serial to physical vessel dynamic positioning system.</p>
+                </div>
+              </div>
+
+              <div class="pt-4 flex justify-end">
+                <button type="button" id="btn-step1-next" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-sm rounded-lg shadow min-h-[44px] flex items-center gap-2">
+                  <span>Next: Select Provider &amp; Schedule</span> &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2 CONTENT: Provider, Timing & Anti-Collision Preview -->
+            <div id="step-content-2" class="wizard-step-page space-y-5 hidden">
+              <div class="border-b pb-2 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900">Step 2: Provider &amp; Service Timing</h3>
+                <span class="text-xs font-mono text-cyan-600 font-semibold">GNSS Spectrum</span>
+              </div>
+
+              <!-- Satellite Provider Radio Cards -->
+              <div class="space-y-2">
+                <label class="block text-xs font-bold uppercase text-slate-700">Satellite Service Provider API *</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="provider-card flex items-center gap-3 p-3.5 border-2 rounded-lg cursor-pointer border-cyan-500 bg-cyan-50/30 transition hover:bg-slate-50">
+                    <input type="radio" name="provider" value="Hemisphere/Atlas" checked class="accent-cyan-600 h-4 w-4" />
+                    <div>
+                      <div class="font-bold text-sm text-slate-900">Hemisphere/Atlas</div>
+                      <div class="text-xs text-slate-500">L-Band Global High-Precision</div>
+                    </div>
+                  </label>
+
+                  <label class="provider-card flex items-center gap-3 p-3.5 border rounded-lg cursor-pointer border-slate-200 hover:border-slate-300 transition hover:bg-slate-50">
+                    <input type="radio" name="provider" value="Iridium" class="accent-cyan-600 h-4 w-4" />
+                    <div>
+                      <div class="font-bold text-sm text-slate-900">Iridium</div>
+                      <div class="text-xs text-slate-500">Global Pole-to-Pole</div>
+                    </div>
+                  </label>
+
+                  <label class="provider-card flex items-center gap-3 p-3.5 border rounded-lg cursor-pointer border-slate-200 hover:border-slate-300 transition hover:bg-slate-50">
+                    <input type="radio" name="provider" value="DDK" class="accent-cyan-600 h-4 w-4" />
+                    <div>
+                      <div class="font-bold text-sm text-slate-900">DDK Positioning</div>
+                      <div class="text-xs text-slate-500">Sub-Decimeter Accuracy</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Activation Timing Mode -->
+              <div class="space-y-3 pt-2">
+                <label class="block text-xs font-bold uppercase text-slate-700">Activation Schedule &amp; Execution *</label>
+                <div class="flex flex-wrap gap-4">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="activation-type" value="asap" checked class="accent-cyan-600 h-4 w-4" />
+                    <span class="text-sm font-semibold text-slate-800">Immediate (ASAP Execution)</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="activation-type" value="scheduled" class="accent-cyan-600 h-4 w-4" />
+                    <span class="text-sm font-semibold text-slate-800">Scheduled Date Range (Future Dated / Renewal)</span>
+                  </label>
+                </div>
+
+                <!-- Date Inputs with Real-Time Anti-Collision Feedback -->
+                <div id="schedule-date-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 hidden">
+                  <div>
+                    <label for="input-start-date" class="block text-xs font-medium text-slate-600 mb-1">Start Date (UTC) *</label>
+                    <input id="input-start-date" type="datetime-local" value="2025-07-01T00:00" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg min-h-[44px]" />
+                  </div>
+                  <div>
+                    <label for="input-end-date" class="block text-xs font-medium text-slate-600 mb-1">End Date (UTC) *</label>
+                    <input id="input-end-date" type="datetime-local" value="2025-12-31T23:59" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg min-h-[44px]" />
+                  </div>
+
+                  <!-- UX Best Practice: Inline Date Span Anti-Collision Visualizer -->
+                  <div id="anti-collision-visualizer" class="col-span-1 sm:col-span-2 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs space-y-1">
+                    <div class="flex items-center justify-between font-semibold">
+                      <span class="text-slate-700 flex items-center gap-1.5">
+                        <span id="timeline-icon" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span id="timeline-label">Timeline Collision Analysis: Clear</span>
+                      </span>
+                      <span id="timeline-dates" class="font-mono text-slate-500">2025-07-01 to 2025-12-31</span>
+                    </div>
+                    <p id="timeline-description" class="text-slate-500 text-[11px]">
+                      Contiguous extension detected following expiration of current subscription (2025-06-30 23:59 UTC).
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FOC Trial Toggle (RBAC Restricted per Gherkin) -->
+              <div id="foc-toggle-container" class="p-4 rounded-xl border border-purple-200 bg-purple-50/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-purple-950">Free of Cost (FOC) 24h Promotional Trial</span>
+                    <span class="text-[11px] font-semibold bg-purple-200 text-purple-800 px-2 py-0.5 rounded">KAM Authorized</span>
+                  </div>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input id="input-foc-toggle" type="checkbox" class="sr-only peer" />
+                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                  </label>
+                </div>
+                <p id="foc-role-notice" class="text-xs text-purple-800">
+                  Enabling FOC sets an immutable 24-hour expiration window from UTC now. Standard customer accounts cannot toggle this option.
+                </p>
+                <div id="foc-locked-expiry" class="hidden pt-2 text-xs font-mono font-bold text-purple-900 bg-purple-100 p-2 rounded flex items-center justify-between">
+                  <span>Locked Expiry: <span id="foc-expiry-time">--</span> (UTC +24h)</span>
+                  <span class="text-purple-600 uppercase text-[10px]">&bull; Immutable Cap</span>
+                </div>
+              </div>
+
+              <div class="pt-4 flex justify-between">
+                <button type="button" id="btn-step2-prev" class="px-4 py-2 border rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 min-h-[44px]">
+                  &larr; Back to Step 1
+                </button>
+                <button type="button" id="btn-step2-next" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-sm rounded-lg shadow min-h-[44px] flex items-center gap-2">
+                  <span>Next: Review &amp; Confirm</span> &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3 CONTENT: Review & Execute -->
+            <div id="step-content-3" class="wizard-step-page space-y-5 hidden">
+              <div class="border-b pb-2 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900">Step 3: Review &amp; Dispatch Provisioning</h3>
+                <span class="text-xs font-mono text-emerald-600 font-semibold">Final Verification</span>
+              </div>
+
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <span class="text-xs text-slate-500 uppercase font-semibold">Vessel:</span>
+                    <div id="review-vessel" class="font-bold text-slate-800">Ocean Challenger (IMO 9384728)</div>
+                  </div>
+                  <div>
+                    <span class="text-xs text-slate-500 uppercase font-semibold">Hardware Serial:</span>
+                    <div id="review-imei" class="font-mono font-bold text-slate-800">300234063904810</div>
+                  </div>
+                  <div>
+                    <span class="text-xs text-slate-500 uppercase font-semibold">Provider:</span>
+                    <div id="review-provider" class="font-bold text-slate-800">Hemisphere/Atlas</div>
+                  </div>
+                  <div>
+                    <span class="text-xs text-slate-500 uppercase font-semibold">Execution Timing:</span>
+                    <div id="review-timing" class="font-bold text-slate-800">Immediate (ASAP)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pre-Flight Verification Checklist -->
+              <div class="p-4 bg-emerald-50/50 rounded-xl border border-emerald-200 text-xs space-y-2">
+                <div class="font-semibold text-emerald-950 uppercase tracking-wider text-[11px]">System Pre-Flight Validations</div>
+                <div class="flex items-center gap-2" id="chk-blacklist">
+                  <span class="text-emerald-500 font-bold">&check;</span>
+                  <span class="text-slate-700">Blacklist Registry Verified Clear</span>
+                </div>
+                <div class="flex items-center gap-2" id="chk-collision">
+                  <span class="text-emerald-500 font-bold">&check;</span>
+                  <span class="text-slate-700">Anti-Collision Window Clear</span>
+                </div>
+                <div class="flex items-center gap-2" id="chk-peoplesoft">
+                  <span class="text-emerald-500 font-bold">&check;</span>
+                  <span class="text-slate-700">PeopleSoft Standing: Approved (Tolerated &lt; 14d)</span>
+                </div>
+              </div>
+
+              <div class="pt-4 flex justify-between">
+                <button type="button" id="btn-step3-prev" class="px-4 py-2 border rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 min-h-[44px]">
+                  &larr; Back to Step 2
+                </button>
+                <button id="btn-submit-activation" type="button" class="py-3 px-6 rounded-lg font-bold text-white bg-cyan-600 hover:bg-cyan-700 shadow focus:ring-4 focus:ring-cyan-200 transition min-h-[48px] flex items-center justify-center gap-2">
+                  <span id="submit-spinner" class="hidden"><svg class="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg></span>
+                  <span id="submit-btn-text">Confirm &amp; Provision Entitlement</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Real-Time Commercial Summary Rail -->
+          <div class="lg:col-span-4 space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm sticky top-24 space-y-5">
+              <h3 class="font-bold text-slate-900 border-b pb-2 flex items-center justify-between">
+                <span>Activation Summary</span>
+                <span class="text-xs font-mono text-cyan-600">C-NAV V4</span>
+              </h3>
+
+              <!-- Breakdown details -->
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between text-slate-600">
+                  <span>Pricing Tier:</span>
+                  <span id="summary-pricing-tier" class="font-medium text-slate-900">Tier 2 - Offshore 2025</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Selected Provider:</span>
+                  <span id="summary-provider" class="font-medium text-slate-900">Hemisphere/Atlas</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Billable Units:</span>
+                  <span id="summary-duration" class="font-medium text-slate-900">Monthly Standard</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Billing Transaction Key:</span>
+                  <span id="summary-guid" class="font-mono text-xs text-slate-700 truncate max-w-[150px]" title="Idempotent GUID">Generating...</span>
+                </div>
+
+                <div class="border-t pt-3 flex justify-between items-baseline">
+                  <span class="font-bold text-slate-800">Subtotal Charge:</span>
+                  <span id="summary-price-tag" class="text-xl font-black text-cyan-700">$485.00 <span class="text-xs font-normal text-slate-500">USD</span></span>
+                </div>
+              </div>
+
+              <div class="p-3 bg-slate-50 rounded-lg text-xs text-slate-500">
+                Enterprise ERP: Transactions are automatically queued into OutSystems offline-resilient cache if SAP/PeopleSoft is temporarily unreachable.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BULK ACTIVATION MODE (CSV INGESTION WITH PARTIAL SUCCESS PER GHERKIN) -->
+      <div id="wizard-bulk-mode" class="hidden space-y-6 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="border-b pb-4">
+          <h2 class="font-bold text-slate-900">Bulk Batch CSV Provisioning</h2>
+          <p class="text-slate-600 text-sm mt-1">Upload batch manifests. The system executes individual line-item provisioning asynchronously—isolated vendor rejections do not abort valid batch lines.</p>
+        </div>
+
+        <!-- Upload Dropzone -->
+        <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50 hover:bg-slate-100 transition cursor-pointer" id="bulk-dropzone">
+          <svg class="mx-auto h-10 w-10 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+          <div class="mt-2 text-sm font-semibold text-slate-800">Click to load sample batch manifest or drag CSV file here</div>
+          <div class="text-xs text-slate-500 mt-1">Simulates Gherkin Scenario: 3 Lines with Line 2 containing downstream vendor failure (VNDR-ERR-4001)</div>
+          <input type="file" id="bulk-file-input" class="hidden" accept=".csv" />
+        </div>
+
+        <!-- Bulk Processing Grid -->
+        <div id="bulk-results-area" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Batch Manifest Line Items (3 Processed)</h3>
+            <span id="bulk-summary-badge" class="px-2.5 py-1 text-xs font-bold rounded bg-amber-100 text-amber-800">2 Succeeded &bull; 1 Failed (Partial Success)</span>
+          </div>
+
+          <div class="border rounded-lg overflow-hidden">
+            <table class="min-w-full divide-y divide-slate-200 text-xs text-left">
+              <thead class="bg-slate-100 font-semibold text-slate-700">
+                <tr>
+                  <th class="p-3">Line #</th>
+                  <th class="p-3">Receiver IMEI</th>
+                  <th class="p-3">Vessel IMO</th>
+                  <th class="p-3">Provider</th>
+                  <th class="p-3">Status Code &amp; Message</th>
+                  <th class="p-3 text-right">Batch State</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-table-body" class="divide-y divide-slate-200">
+                <!-- Sample Gherkin Lines -->
+                <tr class="bg-emerald-50/40">
+                  <td class="p-3 font-mono font-bold">1</td>
+                  <td class="p-3 font-mono">300234063904811</td>
+                  <td class="p-3">IMO 9384729</td>
+                  <td class="p-3">Iridium</td>
+                  <td class="p-3 text-emerald-700 font-semibold">200 OK: Synchronous Activation Verified</td>
+                  <td class="p-3 text-right"><span class="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800">Active</span></td>
+                </tr>
+                <tr class="bg-red-50/40">
+                  <td class="p-3 font-mono font-bold text-red-700">2</td>
+                  <td class="p-3 font-mono text-red-700">300999999999999</td>
+                  <td class="p-3 text-red-700">IMO 9384730</td>
+                  <td class="p-3">DDK</td>
+                  <td class="p-3 text-red-700 font-semibold">VNDR-ERR-4001: Invalid Downstream Vendor Credential</td>
+                  <td class="p-3 text-right"><span class="px-2 py-0.5 rounded-full font-bold bg-red-100 text-red-800">Failed Line</span></td>
+                </tr>
+                <tr class="bg-emerald-50/40">
+                  <td class="p-3 font-mono font-bold">3</td>
+                  <td class="p-3 font-mono">300234063904812</td>
+                  <td class="p-3">IMO 9384731</td>
+                  <td class="p-3">Iridium</td>
+                  <td class="p-3 text-emerald-700 font-semibold">200 OK: Synchronous Activation Verified</td>
+                  <td class="p-3 text-right"><span class="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex justify-end gap-3">
+            <button id="btn-commit-bulk" type="button" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-lg shadow min-h-[44px]">
+              Commit Valid Entitlements to Fleet Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- SCREEN 3: Customer Profile & Pricing Management               -->
+    <!-- ============================================================= -->
+    <section id="screen-customer-account-admin" class="screen-view space-y-6 hidden">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-extrabold text-[#0F2942] tracking-tight">Customer Account &amp; Pricing Admin</h1>
+          <p class="text-slate-600 mt-1">Manage ERP background check tolerance, rate catalog assignments, and Azure Entra ID user roster.</p>
+        </div>
+        <button id="btn-open-invite-modal" type="button" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm flex items-center gap-2 min-h-[44px] self-start sm:self-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+          Invite Customer User
+        </button>
+      </div>
+
+      <!-- Customer Master Details Header Card -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase text-slate-500">Customer Organization</div>
+          <div class="text-lg font-bold text-slate-900 mt-1">Ocean Fleet Marine Ltd</div>
+          <div class="text-xs text-slate-500 font-mono">CEH-ORG-883921</div>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase text-slate-500">Tenant Boundary ID</div>
+          <div class="text-lg font-mono font-bold text-cyan-700 mt-1">CUST-10492</div>
+          <div class="text-xs text-emerald-600 font-semibold">&check; Strict Row-Level RBAC</div>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase text-slate-500">PeopleSoft Credit Status</div>
+          <div class="mt-1 flex items-center gap-2">
+            <span id="badge-peoplesoft-standing" class="px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              Active - Good Standing
+            </span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Tolerance: Up to 14 days cached</div>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase text-slate-500">Assigned Rate Catalog</div>
+          <div id="display-assigned-tier" class="text-sm font-bold text-slate-900 mt-1">Tier 2 - Commercial Offshore 2025</div>
+          <div class="text-xs text-blue-600 font-medium cursor-pointer hover:underline" id="link-reassign-tier">Change Tier</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Pricing Catalog Management & ERP Standing Simulation -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Catalog Selector Card -->
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <h2 class="font-bold text-slate-900 border-b pb-2">Base Pricing Catalog Assignment</h2>
+            <p class="text-slate-600">Key Account Managers can re-assign baseline commercial rate schedule for all subsequent vessel activations.</p>
+            
+            <div>
+              <label for="select-pricing-tier" class="block text-xs font-bold uppercase text-slate-700 mb-1">Pricing Tier</label>
+              <select id="select-pricing-tier" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg min-h-[44px] bg-white">
+                <option value="Tier 1 - Standard Coastal Navigation 2025">Tier 1 - Standard Coastal Navigation 2025 ($350/mo)</option>
+                <option value="Tier 2 - Commercial Offshore Commercial 2025" selected>Tier 2 - Commercial Offshore Commercial 2025 ($485/mo)</option>
+                <option value="Tier 3 - Enterprise Dynamic Positioning Ultra 2025">Tier 3 - Enterprise Dynamic Positioning Ultra 2025 ($750/mo)</option>
+              </select>
+            </div>
+
+            <button id="btn-save-pricing" type="button" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-lg shadow min-h-[44px]">
+              Save Pricing Configuration
+            </button>
+          </div>
+
+          <!-- PeopleSoft Resilience & Offline Simulator Controls -->
+          <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <h2 class="font-bold text-slate-900 border-b pb-2 flex items-center justify-between">
+              <span>PeopleSoft ERP Simulation</span>
+              <span class="text-[10px] uppercase bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded">Test BDD Scenarios</span>
+            </h2>
+            <p class="text-slate-600">Simulate ERP standing transitions and test the 14-day cached AR tolerance threshold:</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button id="sim-ps-good" type="button" class="px-2 py-2 text-xs font-semibold rounded bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 min-h-[44px]">
+                Active Standing
+              </button>
+              <button id="sim-ps-tolerated" type="button" class="px-2 py-2 text-xs font-semibold rounded bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 min-h-[44px]">
+                Tolerated (8d ago)
+              </button>
+              <button id="sim-ps-hold" type="button" class="px-2 py-2 text-xs font-semibold rounded bg-red-50 text-red-800 border border-red-300 hover:bg-red-100 min-h-[44px]">
+                Delinquent (Hold)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Authorized Customer User Roster (Azure Entra ID) -->
+        <div class="lg:col-span-7 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b pb-2">
+            <div>
+              <h2 class="font-bold text-slate-900">Customer User Roster &amp; Entra ID SSO</h2>
+              <p class="text-slate-500">Tenant-scoped operational contacts authorized for provisioning.</p>
+            </div>
+            <span class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded font-bold">3 Accounts</span>
+          </div>
+
+          <div class="border rounded-lg overflow-hidden">
+            <table class="min-w-full divide-y divide-slate-200 text-xs text-left">
+              <thead class="bg-slate-50 font-semibold text-slate-700">
+                <tr>
+                  <th class="p-3">Full Name &amp; Email</th>
+                  <th class="p-3">Role</th>
+                  <th class="p-3">SSO Status</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="user-roster-body" class="divide-y divide-slate-200">
+                <!-- Rows dynamically seeded & populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- SCREEN 4: Audit Trail & ERP Billing Sync History              -->
+    <!-- ============================================================= -->
+    <section id="screen-audit-compliance-log" class="screen-view space-y-6 hidden">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-extrabold text-[#0F2942] tracking-tight">Audit Trail &amp; Billing Sync History</h1>
+          <p class="text-slate-600 mt-1">Cryptographically sealed lifecycle log, vendor payload diff inspection, and idempotent PeopleSoft ERP billing queue.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-cyan-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Immutable Read-Only Seal
+          </span>
+        </div>
+      </div>
+
+      <!-- Staged Billing ERP Retry Queue Section -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></div>
+            <h2 class="font-bold text-slate-900">OutSystems Staged ERP Billing Queue (Idempotent Dispatch)</h2>
+          </div>
+          <span class="text-xs text-slate-500">Unique GUID Keys Prevent Duplicate Invoicing</span>
+        </div>
+
+        <div class="border rounded-lg overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-xs text-left">
+            <thead class="bg-slate-50 font-semibold text-slate-700">
+              <tr>
+                <th class="p-3">Transaction GUID</th>
+                <th class="p-3">Target Hardware (IMEI)</th>
+                <th class="p-3">Charge (USD)</th>
+                <th class="p-3">Queue Status</th>
+                <th class="p-3 text-right">Replay Action</th>
+              </tr>
+            </thead>
+            <tbody id="billing-queue-body" class="divide-y divide-slate-200">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Audit Log Filters -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+        <div class="flex-1 min-w-[200px]">
+          <input id="input-audit-search" type="text" placeholder="Filter logs by Action, Actor Email, or IMEI..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+        </div>
+        <select id="filter-audit-action" class="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
+          <option value="all">All Action Types</option>
+          <option value="Activation">Activation</option>
+          <option value="Deactivation">Deactivation</option>
+          <option value="Blacklist Block">Blacklist Block</option>
+          <option value="FOC Auto-Expiry">FOC Auto-Expiry</option>
+          <option value="Billing Sync">Billing Sync</option>
+        </select>
+        <button id="btn-run-hourly-timer" type="button" class="px-3 py-2 bg-purple-700 hover:bg-purple-800 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow min-h-[38px]" title="Trigger Background FOC Expiry Job">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Trigger Hourly FOC Deactivation Timer
+        </button>
+      </div>
+
+      <!-- Main Audit Log Grid & Side JSON Diff Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 60%: Log Grid -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto max-h-[500px]">
+            <table class="min-w-full divide-y divide-slate-200 text-xs text-left">
+              <thead class="bg-slate-50 font-semibold text-slate-700 sticky top-0">
+                <tr>
+                  <th class="p-3">UTC Timestamp</th>
+                  <th class="p-3">Action</th>
+                  <th class="p-3">Actor</th>
+                  <th class="p-3">Target IMEI</th>
+                  <th class="p-3 text-right">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="audit-log-body" class="divide-y divide-slate-200 font-mono">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right 40%: Visual Diff & Transaction Payload Inspector -->
+        <div class="lg:col-span-5 bg-[#0F2942] text-slate-200 p-5 rounded-xl border border-slate-700 shadow-sm space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between text-slate-400 border-b border-slate-700 pb-2">
+            <span class="font-bold uppercase tracking-wider text-cyan-400">Transaction Payload Diff</span>
+            <span id="diff-transaction-id" class="text-[11px]">TX-88319-SEL</span>
+          </div>
+          <div class="text-[11px] text-slate-400">
+            Previous vs. Next State Delta:
+          </div>
+          <pre id="payload-diff-viewer" class="bg-slate-950/80 p-3.5 rounded-lg border border-slate-800 text-[11px] overflow-x-auto text-emerald-400 max-h-[380px] leading-relaxed">{
+  "event": "Activation_Provisioned",
+  "actor": "d.vance@oceanfleet.com",
+  "vendor": "Hemisphere/Atlas",
+  "state_transition": {
+    "from": "Inactive / Decommissioned",
+    "to": "Active - Subscribed"
+  },
+  "billing_guid": "3a5b6c7d-8888-4444-9999-123456789abc",
+  "ip_address": "198.51.100.44 (Maritime VSAT)"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: Invite Customer User (Azure Entra ID SSO) -->
+  <div id="modal-invite-user" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-bold text-slate-900">Invite Customer User</h3>
+        <button id="btn-close-invite-modal" type="button" class="text-slate-400 hover:text-slate-600 p-1 min-h-[44px] min-w-[44px] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-invite-user" class="space-y-4">
+        <div>
+          <label for="invite-name" class="block text-xs font-bold uppercase text-slate-700 mb-1">Full Name *</label>
+          <input id="invite-name" type="text" value="Captain David Vance" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg min-h-[44px]" required />
+        </div>
+        <div>
+          <label for="invite-email" class="block text-xs font-bold uppercase text-slate-700 mb-1">Corporate Email (Azure Entra) *</label>
+          <input id="invite-email" type="email" value="d.vance@oceanfleet.com" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg min-h-[44px]" required />
+        </div>
+        <div>
+          <label for="invite-role" class="block text-xs font-bold uppercase text-slate-700 mb-1">Assigned Role *</label>
+          <select id="invite-role" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg min-h-[44px] bg-white">
+            <option value="Customer Admin">Customer Admin (Fleet Provisioning)</option>
+            <option value="Customer Finance">Customer Finance (Billing &amp; Invoices)</option>
+            <option value="Customer User">Customer User (Read-Only Telemetry)</option>
+          </select>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="btn-cancel-invite" type="button" class="px-4 py-2 border rounded-lg text-sm text-slate-700 hover:bg-slate-50 min-h-[44px]">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold shadow min-h-[44px]">Dispatch B2B Invitation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Cross-Tenant 403 Security Simulation Modal -->
+  <div id="modal-403-security" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-xl shadow-2xl border-2 border-red-500 max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center gap-3 text-red-600">
+        <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900">HTTP 403 Forbidden: Tenant Scope Violation</h3>
+          <p class="text-xs text-red-700 font-semibold">OutSystems RBAC Multi-Tenant Boundary Defense</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Authenticated user <span class="font-mono font-semibold text-slate-900">Captain David Vance</span> belongs to tenant scope <span class="font-mono font-semibold text-blue-700">CUST-10492</span>. Direct URL query to target tenant <span class="font-mono font-semibold text-red-700">CUST-99999</span> was intercepted and rejected at the database query boundary. Zero cross-tenant data was rendered.
+      </p>
+      <div class="p-3 bg-slate-100 rounded text-[11px] font-mono text-slate-700">
+        DENY_SCOPE: SELECT * FROM CNAV_RECEIVER WHERE TENANT_ID = 'CUST-99999' -- [UNAUTHORIZED]
+      </div>
+      <div class="flex justify-end pt-2">
+        <button id="btn-close-403-modal" type="button" class="px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-semibold hover:bg-slate-800 min-h-[44px]">
+          Acknowledge &amp; Return to Authorized Tenant
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+:root {
+  --primary-color: #0F2942;
+  --primary-hover: #1A3B5C;
+  --secondary-color: #1C75BC;
+  --accent-color: #00A3E0;
+  --background-color: #F4F6F9;
+  --surface-color: #FFFFFF;
+  --text-primary: #0A1926;
+  --text-secondary: #536B82;
+  --border-color: #D3DCE6;
+  --success-color: #0E8345;
+  --warning-color: #D97706;
+  --danger-color: #DC2626;
+  
+  /* Required Font Family */
+  --font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  
+  /* Exact Mandated Heading & Body Font Sizes */
+  --font-size-h1: 2.25rem;   /* 36px */
+  --font-size-h2: 1.875rem;  /* 30px */
+  --font-size-h3: 1.5rem;    /* 24px */
+  --font-size-h4: 1.25rem;   /* 20px */
+  --font-size-h5: 1.125rem;  /* 18px */
+  --font-size-h6: 1rem;      /* 16px */
+  --font-size-p:  1rem;      /* 16px */
+  
+  --radius-default: 8px;
+  --touch-target-min: 44px;
+}
+
+/* Typography Enforcement */
+body, html {
+  font-family: var(--font-family) !important;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-h1) !important;
+  line-height: 1.25;
+}
+
+h2 {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-h2) !important;
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-h3) !important;
+  line-height: 1.35;
+}
+
+h4 {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-h4) !important;
+  line-height: 1.4;
+}
+
+h5 {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-h5) !important;
+  line-height: 1.45;
+}
+
+h6 {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-h6) !important;
+  line-height: 1.5;
+}
+
+p {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-p) !important;
+  line-height: 1.6;
+}
+
+/* WCAG 2.2 AA Focus Ring Specifications */
+:focus-visible {
+  outline: 2px solid var(--accent-color) !important;
+  outline-offset: 2px !important;
+}
+
+/* Interactive touch target ergonomic standard (>=44px) */
+button, select, input[type="text"], input[type="datetime-local"], input[type="email"], a.action-link {
+  min-height: var(--touch-target-min);
+}
+
+/* Screen view visibility */
+.screen-view.hidden {
+  display: none !important;
+}
+
+.screen-view.block {
+  display: block !important;
+}
+
+/* Navigation Tab Active Styling */
+.nav-tab.active {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border-bottom: 3px solid #00A3E0 !important;
+}
+
+/* Filter Pill Active State */
+.filter-pill.active {
+  background-color: var(--primary-color) !important;
+  color: #FFFFFF !important;
+}
+
+/* Provider selection cards active styling */
+.provider-card.selected {
+  border-color: #00A3E0 !important;
+  background-color: rgba(0, 163, 224, 0.08) !important;
+}
+
+/* Interactive Data-Density Toggle Styling for Tables */
+#receivers-table.density-compact th.th-cell,
+#receivers-table.density-compact td {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+  font-size: 0.8125rem !important;
+}
+
+#receivers-table.density-balanced th.th-cell,
+#receivers-table.density-balanced td {
+  padding-top: 0.875rem !important;
+  padding-bottom: 0.875rem !important;
+  font-size: 0.875rem !important;
+}
+
+#receivers-table.density-comfortable th.th-cell,
+#receivers-table.density-comfortable td {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+  font-size: 0.9375rem !important;
+}
+
+/* Smooth transitions */
+.kpi-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* === SPEC2SHIP DESIGN SYSTEM & TYPOGRAPHY === */
+/* Active Framework: Tailwind CSS (Default) */
+:root {
+  --app-font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --fs-h1: 2.25rem;
+  --fs-h2: 1.875rem;
+  --fs-h3: 1.5rem;
+  --fs-h4: 1.25rem;
+  --fs-h5: 1.125rem;
+  --fs-h6: 1rem;
+  --fs-p: 1rem;
+}
+
+body {
+  font-family: var(--app-font-family) !important;
+}
+
+h1 { font-family: var(--app-font-family) !important; font-size: var(--fs-h1) !important; line-height: 1.2; }
+h2 { font-family: var(--app-font-family) !important; font-size: var(--fs-h2) !important; line-height: 1.25; }
+h3 { font-family: var(--app-font-family) !important; font-size: var(--fs-h3) !important; line-height: 1.3; }
+h4 { font-family: var(--app-font-family) !important; font-size: var(--fs-h4) !important; line-height: 1.35; }
+h5 { font-family: var(--app-font-family) !important; font-size: var(--fs-h5) !important; line-height: 1.4; }
+h6 { font-family: var(--app-font-family) !important; font-size: var(--fs-h6) !important; line-height: 1.4; }
+p  { font-family: var(--app-font-family) !important; font-size: var(--fs-p) !important; line-height: 1.6; }
+/* === END SPEC2SHIP TYPOGRAPHY === */

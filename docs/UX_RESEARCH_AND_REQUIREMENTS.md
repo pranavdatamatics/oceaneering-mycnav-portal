@@ -1,0 +1,21 @@
+# Oceaneering MyCNAV Modernization & Enterprise Self-Service Portal — Requirements & UX Research
+
+**Domain:** Maritime GNSS Satellite Communications & SaaS
+
+## Executive Summary
+Modernization of legacy C-NAV maritime GNSS satellite activation and billing systems into an OutSystems 11 reactive self-service portal embedded within Oceaneering CEH. The portal empowers commercial maritime customers and internal Key Account Managers to manage satellite receiver lifecycle activations, automate PeopleSoft/Oracle Fusion billing, and enforce compliance constraints such as blacklisting and FOC trial expiration. Phase 1 delivers foundational self-service activations, account and user management, basic pricing, and ERP integration.
+
+## Functional Requirements
+- **FR-01 (Must Have) — Automated GNSS Receiver Lifecycle Activation & Deactivation**: Provide self-service single and bulk activation or deactivation of satellite receiver licenses, supporting immediate (ASAP) or scheduled future dates. System integrates via outbound REST APIs to Hemisphere/Atlas, Iridium, and DDK monitoring systems keyed by IMEI and IMO number, supporting partial batch success without aborting entire bulk submissions.
+- **FR-02 (Must Have) — Blacklist Enforcement & Anti-Collision Range Validation**: Validate receiver serial/IMEI against an immutable blacklist table before triggering activation. Validate date spans to prevent overlapping active periods for identical devices while permitting contiguous future-dated extensions.
+- **FR-03 (Must Have) — Free of Cost (FOC) Trial Provisioning & Automated 24h Expiry**: Enable authorized internal operators to issue Free of Cost (FOC) or trial satellite activations capped at a strict 24-hour duration. The system runs an automated hourly background timer to deactivate expired trials and applies prominent UI visual indicators.
+- **FR-04 (Must Have) — ERP Financial Verification, Idempotent Billing & Offline Tolerance**: Integrate with PeopleSoft for real-time customer background checks, credit standing, and invoice generation, while preparing for Oracle Fusion migration. Provide offline resilience allowing activations using cached AR standing valid within 14 days during ERP downtime, with idempotent billing retry queues.
+- **FR-05 (Must Have) — Customer Master, User Lifecycle & Basic Pricing Administration**: Allow internal administrators to manage customer organizations, assign base pricing catalogs, and administer internal and external user accounts with Azure Entra ID SSO and RBAC data isolation.
+- **FR-06 (Should Have) — Proactive Expiration Alerts & Comprehensive Audit Trail**: Dispatch automated transactional email notifications for upcoming service expirations at 7-day and 5-day milestones and on state transitions. Record all user and administrative actions in an immutable, searchable audit log.
+
+## UX Heuristics & Guidelines Applied
+- **Visibility of System Status** (*Nielsen Heuristic #1*): Real-time badge headers for PeopleSoft standing displaying exact cache staleness (e.g., 'Tolerated (Cached 8d ago)'), instant provisioning progress bars with vendor response codes, and prominent amber FOC countdown badges.
+- **Error Prevention & Boundary Defense** (*Nielsen Heuristic #5*): IMEI inline blacklist pre-checks that immediately disable submission upon detection of stolen hardware; strict 24-hour UTC lock on FOC trials with frozen expiry date fields; and instant anti-collision range validations preventing overlapping subscription windows.
+- **Recognition Rather Than Recall** (*Nielsen Heuristic #6*): Integrated vessel-to-IMEI lookup drawers, inline rate schedule breakdowns showing baseline catalog pricing prior to activation confirmation, and visual diff trees on audit logs showing previous versus new entitlement states.
+- **Flexibility and Efficiency of Use** (*Nielsen Heuristic #7*): Dual-mode Activation Studio offering Single Receiver input alongside CSV bulk batch ingestion with isolated row error handling (preventing full batch drops when individual vendor credentials fail).
+- **Fitts's Law & Touch/Click Ergonomics** (*Laws of UX*): Actionable KPI metric cards spanning a minimum height of 96px with large interactive click areas; primary action buttons sized at 44px height with high-contrast active states.
