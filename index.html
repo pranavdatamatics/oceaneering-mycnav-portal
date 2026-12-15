@@ -69,7 +69,7 @@
         <div class="flex space-x-1 sm:space-x-4 overflow-x-auto no-scrollbar py-1">
           <button type="button" data-tab="screen-activation-dashboard" class="nav-tab active flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-md transition text-white bg-slate-800 border-b-2 border-cyan-400">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-            Fleet Overview
+            Overview
           </button>
           <button type="button" data-tab="screen-activation-wizard" class="nav-tab flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition text-slate-300 hover:text-white hover:bg-slate-800/60">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -128,7 +128,7 @@
           </div>
           <div id="kpi-active-count" class="text-3xl font-black text-[#0F2942]">14</div>
           <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-            <span class="text-emerald-600 font-semibold">100% operational</span> across fleet
+            <span class="text-emerald-600 font-semibold">100% operational</span>
           </div>
         </div>
 
@@ -232,7 +232,7 @@
         <!-- Empty State Fallback -->
         <div id="fleet-empty-state" class="hidden p-8 text-center">
           <svg class="mx-auto h-12 w-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <h4 class="mt-2 text-slate-900 font-semibold">No matching fleet receivers found</h4>
+          <h4 class="mt-2 text-slate-900 font-semibold">No matching found</h4>
           <p class="mt-1 text-slate-500">Adjust your filter parameters or search terms to inspect vessel subscriptions.</p>
         </div>
       </div>
@@ -248,7 +248,7 @@
           <p class="text-slate-600 mt-1">Provision new GNSS positioning entitlements, run blacklist verification, and initiate immediate or scheduled satellite access.</p>
         </div>
         <button type="button" id="btn-wizard-back-fleet" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 self-start md:self-auto">
-          &larr; Back to Fleet
+          &larr; Back 
         </button>
       </div>
 
@@ -633,7 +633,7 @@
 
           <div class="flex justify-end gap-3">
             <button id="btn-commit-bulk" type="button" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-lg shadow min-h-[44px]">
-              Commit Valid Entitlements to Fleet Dashboard
+              Commit Valid Entitlements to Dashboard
             </button>
           </div>
         </div>
@@ -659,7 +659,7 @@
       <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4">
         <div>
           <div class="text-xs font-bold uppercase text-slate-500">Customer Organization</div>
-          <div class="text-lg font-bold text-slate-900 mt-1">Ocean Fleet Marine Ltd</div>
+          <div class="text-lg font-bold text-slate-900 mt-1">Ocean Marine Ltd</div>
           <div class="text-xs text-slate-500 font-mono">CEH-ORG-883921</div>
         </div>
         <div>
